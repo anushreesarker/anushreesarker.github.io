@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Anushree Sarker — Health, Society &amp; Research</title>
+<title>Anushree Sarker website</title>
 <meta name="description" content="Anushree Sarker — University of Dhaka graduate preparing for MA/PhD study in medical sociology, health-seeking behaviour, women's health, chronic disease awareness, social norms, and quantitative and qualitative methods.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -105,6 +105,21 @@
   .post.open .more { display: block; margin-top: 14px; }
   .toggle { background: none; border: 0; color: var(--accent); font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; margin-top: 10px; padding: 0; }
   #show-all { margin-top: 6px; }
+
+  /* Post photos */
+  .post figure { margin: 16px 0; }
+  .post figure img, .gallery img { display: block; width: 100%; border-radius: 8px; background: var(--accent-soft); cursor: zoom-in; }
+  .post figure img { max-height: 520px; object-fit: cover; }
+  .post figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; font-style: italic; }
+  .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 16px 0; }
+  .gallery.three { grid-template-columns: repeat(3, 1fr); }
+  .gallery img { aspect-ratio: 1 / 1; object-fit: cover; }
+
+  /* Photo viewer */
+  .viewer { position: fixed; inset: 0; background: rgba(20,16,15,.96); display: none; align-items: center; justify-content: center; flex-direction: column; padding: 24px; z-index: 50; cursor: zoom-out; }
+  .viewer.on { display: flex; }
+  .viewer img { max-width: 100%; max-height: 82vh; border-radius: 6px; }
+  .viewer p { color: #eee; font-size: 15px; margin-top: 12px; text-align: center; max-width: 640px; }
 
   /* Contact */
   .contact-list { list-style: none; margin-top: 6px; }
@@ -314,6 +329,26 @@
       return s.replace(/(https?:\/\/[^\s<]+[^\s<.,;:)])/g, '<a href="$1">$1</a>');
     }
     function para(s) { return '<p>' + linkify(esc(s.trim())).replace(/\n/g, '<br>') + '</p>'; }
+    // Photos: "images/x.jpg" or { src: "images/x.jpg", caption: "..." }
+    function pic(x) { return typeof x === 'string' ? { src: x, caption: '' } : (x || {}); }
+    function figure(x) {
+      x = pic(x); if (!x.src) return '';
+      return '<figure><img loading="lazy" src="' + esc(x.src) + '" alt="' + esc(x.caption || '') + '" data-cap="' + esc(x.caption || '') + '">' +
+        (x.caption ? '<figcaption>' + esc(x.caption) + '</figcaption>' : '') + '</figure>';
+    }
+    function gallery(list) {
+      list = (list || []).map(pic).filter(function (x) { return x.src; });
+      if (!list.length) return '';
+      if (list.length === 1) return figure(list[0]);
+      return '<div class="gallery' + (list.length % 3 === 0 ? ' three' : '') + '">' + list.map(function (x) {
+        return '<img loading="lazy" src="' + esc(x.src) + '" alt="' + esc(x.caption || '') + '" data-cap="' + esc(x.caption || '') + '">';
+      }).join('') + '</div>';
+    }
+    // A paragraph written as  [photo: images/x.jpg | caption]  becomes a photo
+    function block(s) {
+      var m = s.trim().match(/^\[photo:\s*([^|\]]+?)\s*(?:\|\s*([^\]]*))?\]$/i);
+      return m ? figure({ src: m[1], caption: (m[2] || '').trim() }) : para(s);
+    }
     function niceDate(d) {
       var t = new Date(d + 'T00:00:00');
       return isNaN(t) ? esc(d) : t.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -330,8 +365,9 @@
         '<div class="post-meta"><time>' + niceDate(p.date) + '</time>' +
         (p.tag ? '<span class="post-tag">' + esc(p.tag) + '</span>' : '') + '</div>' +
         '<h3>' + esc(p.title || 'Untitled') + '</h3>' +
-        (paras[0] ? para(paras[0]) : '') +
-        (paras.length > 1 ? '<div class="more">' + paras.slice(1).map(para).join('') + '</div>' +
+        (paras[0] ? block(paras[0]) : '') +
+        gallery(p.photos) +
+        (paras.length > 1 ? '<div class="more">' + paras.slice(1).map(block).join('') + '</div>' +
           '<button class="toggle">Read more</button>' : '');
       var btn = el.querySelector('.toggle');
       if (btn) btn.addEventListener('click', function () {
@@ -340,6 +376,20 @@
       });
       list.appendChild(el);
     });
+
+    // Tap a photo to see it large; tap again to close
+    var viewer = document.createElement('div');
+    viewer.className = 'viewer';
+    viewer.innerHTML = '<img alt=""><p></p>';
+    document.body.appendChild(viewer);
+    list.addEventListener('click', function (e) {
+      if (e.target.tagName !== 'IMG') return;
+      viewer.querySelector('img').src = e.target.src;
+      viewer.querySelector('p').textContent = e.target.getAttribute('data-cap') || '';
+      viewer.classList.add('on');
+    });
+    viewer.addEventListener('click', function () { viewer.classList.remove('on'); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') viewer.classList.remove('on'); });
 
     var showAll = document.getElementById('show-all');
     if (posts.length > SHOW) {
