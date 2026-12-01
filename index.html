@@ -37,7 +37,18 @@
   .links a:hover { color: var(--accent); }
 
   /* Hero */
-  .hero { padding: 80px 0 64px; }
+  .hero { padding: 76px 0 56px; position: relative; overflow: hidden;
+    background:
+      radial-gradient(900px 420px at 85% 20%, rgba(122,46,70,.10), transparent 60%),
+      radial-gradient(700px 380px at 5% 100%, rgba(176,137,72,.10), transparent 60%),
+      var(--bg); }
+  .hero .wrap { position: relative; z-index: 1; }
+  .status { display: inline-flex; align-items: center; gap: 8px; background: var(--paper); border: 1px solid var(--line); border-radius: 99px; padding: 6px 14px 6px 10px; font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 20px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+  .status i { width: 9px; height: 9px; border-radius: 50%; background: #2f9e64; box-shadow: 0 0 0 3px rgba(47,158,100,.15); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-top: 52px; position: relative; z-index: 1; }
+  .stat { background: var(--paper); padding: 18px 18px 16px; }
+  .stat b { display: block; font-family: var(--serif); font-size: 27px; font-weight: 600; color: var(--accent); line-height: 1.1; }
+  .stat span { font-size: 13.5px; color: var(--muted); line-height: 1.35; display: block; margin-top: 4px; }
   .hero .wrap { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; }
   .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
   h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(42px, 7vw, 62px); line-height: 1.05; letter-spacing: -.015em; }
@@ -47,8 +58,12 @@
   .btn { display: inline-block; padding: 11px 20px; border-radius: 6px; font-weight: 600; font-size: 15px; text-decoration: none; }
   .btn.primary { background: var(--accent); color: #fff; }
   .btn.ghost { background: var(--paper); border: 1px solid var(--line); color: var(--ink); }
+  .btn { transition: background .15s, border-color .15s; }
+  .btn.primary:hover { background: #63253a; }
+  .btn.ghost:hover { border-color: var(--accent); }
+  .nav-cta { background: var(--accent); color: #fff !important; padding: 6px 14px; border-radius: 6px; }
 
-  .portrait { width: 220px; height: 220px; border-radius: 50%; overflow: hidden; background: var(--accent-soft); display: grid; place-items: center; border: 6px solid var(--paper); box-shadow: 0 0 0 1px var(--line); }
+  .portrait { width: 230px; height: 230px; box-shadow: 0 0 0 1px var(--line), 0 10px 30px rgba(34,32,31,.10) !important; border-radius: 50%; overflow: hidden; background: var(--accent-soft); display: grid; place-items: center; border: 6px solid var(--paper); box-shadow: 0 0 0 1px var(--line); }
   .portrait img { width: 100%; height: 100%; object-fit: cover; }
   .portrait span { font-family: var(--serif); font-size: 62px; color: var(--accent); }
 
@@ -69,6 +84,43 @@
   .area .num { font-family: var(--serif); font-size: 15px; color: var(--accent); font-weight: 600; }
   .area h3 { font-family: var(--serif); font-size: 21px; font-weight: 600; margin: 2px 0 6px; }
   .area p { color: var(--muted); font-size: 15.5px; line-height: 1.55; }
+
+
+  /* Statement + future questions */
+  .statement { font-family: var(--serif); font-size: 25px; line-height: 1.45; color: var(--ink); border-left: 3px solid var(--accent); padding-left: 22px; margin: 6px 0 4px; }
+  .questions { list-style: none; counter-reset: q; display: grid; gap: 12px; margin-top: 26px; }
+  .questions li { counter-increment: q; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px 18px 64px; position: relative; font-size: 16.5px; }
+  .questions li::before { content: "Q" counter(q); position: absolute; left: 18px; top: 16px; font-family: var(--serif); font-weight: 600; font-size: 19px; color: var(--accent); }
+  .questions li small { display: block; color: var(--muted); font-size: 14.5px; margin-top: 4px; }
+
+  /* Findings comparison */
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0 6px; }
+  .side { border-radius: 10px; padding: 16px 18px; background: var(--bg); }
+  .side h4 { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 8px; }
+  .side ul { list-style: none; }
+  .side li { font-size: 15px; padding: 4px 0 4px 18px; position: relative; color: var(--ink); line-height: 1.45; }
+  .side li::before { content: ""; position: absolute; left: 2px; top: 11px; width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: .5; }
+  .side.urban h4 { color: #2f6f8f; } .side.urban li::before { background: #2f6f8f; }
+  .side.rural h4 { color: var(--accent); } .side.rural li::before { background: var(--accent); }
+  .implication { border-top: 1px solid var(--line); padding: 14px 0 0; font-size: 15.5px; margin-top: 12px; }
+
+  /* Methods toolkit */
+  .toolkit { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .tool { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+  .tool h3 { font-family: var(--serif); font-size: 19px; font-weight: 600; margin-bottom: 4px; }
+  .tool p { color: var(--muted); font-size: 15px; line-height: 1.5; }
+  .tool .tag { display: inline-block; font-size: 12.5px; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: 99px; margin: 8px 6px 0 0; }
+
+  /* Closing call to action */
+  .cta-band { background: var(--ink); color: #f3ede6; border-radius: 16px; padding: 40px 36px; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; }
+  .cta-band h2 { color: #fff; margin-bottom: 8px; }
+  .cta-band p { color: #cfc6bd; }
+  .cta-band .btn.primary { background: #fff; color: var(--ink); }
+
+  /* Fade in on scroll */
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
 
   /* Paper card */
   .paper { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; padding: 28px; }
@@ -144,6 +196,15 @@
     .timeline li { grid-template-columns: 1fr; gap: 2px; }
     .logo { font-size: 18px; }
     .links { gap: 16px; }
+    .stats { grid-template-columns: 1fr 1fr; margin-top: 36px; }
+    .stat b { font-size: 23px; }
+    .statement { font-size: 21px; padding-left: 16px; }
+    .questions li { padding: 16px 16px 16px 54px; }
+    .questions li::before { left: 14px; }
+    .compare { grid-template-columns: 1fr; }
+    .toolkit { grid-template-columns: 1fr; }
+    .cta-band { grid-template-columns: 1fr; padding: 30px 24px; }
+    .nav-cta { display: none; }
   }
 </style>
 </head>
@@ -157,7 +218,7 @@
       <a href="#research">Research</a>
       <a href="#education">Education</a>
       <a href="#posts">Posts</a>
-      <a href="#contact">Contact</a>
+      <a href="#contact" class="nav-cta">Contact</a>
     </div>
   </div>
 </nav>
@@ -165,17 +226,25 @@
 <header class="hero" id="top">
   <div class="wrap">
     <div>
-      <div class="eyebrow">Prospective MA / PhD applicant</div>
+      <div class="status"><i></i>Seeking MA / PhD opportunities</div>
       <h1>Anushree Sarker</h1>
-      <p class="tagline">Studying how culture, gender and social norms shape the way people understand and seek care for illness.</p>
+      <p class="tagline">I study how culture, gender and social norms shape the way people in Bangladesh understand illness — and when, or whether, they seek care.</p>
       <p class="meta">Department of Sanskrit, University of Dhaka · Mymensingh, Bangladesh</p>
       <div class="btns">
-        <a class="btn primary" href="#research">Read my research</a>
-        <a class="btn ghost" href="#contact">Contact me</a>
+        <a class="btn primary" href="#research">View research</a>
+        <a class="btn ghost" href="mailto:anushreesarker3@gmail.com">Email me</a>
       </div>
     </div>
     <!-- To add a photo: upload a square image named photo.jpg next to this file. -->
     <div class="portrait"><img src="photo.jpg" alt="Anushree Sarker" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'AS'}))"></div>
+  </div>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><b>500 + 50</b><span>survey respondents and in-depth interviews</span></div>
+      <div class="stat"><b>3</b><span>regions studied: Dhaka, Barisal, Sylhet</span></div>
+      <div class="stat"><b>SPSS · NVivo</b><span>quantitative &amp; qualitative analysis</span></div>
+      <div class="stat"><b>IELTS 7.0</b><span>Listening &amp; Speaking 7.5</span></div>
+    </div>
   </div>
 </header>
 
@@ -185,21 +254,15 @@
     <h2>From classical texts to health and society</h2>
     <p>I hold a Bachelor's and a Master's degree from the Department of Sanskrit at the University of Dhaka. Working closely with texts taught me to read carefully for belief, meaning and tradition — and led me to ask how those same cultural ideas shape everyday decisions about health.</p>
     <p>I am now preparing for master's and doctoral study, and my work sits where six areas meet: <strong>medical sociology</strong>, <strong>health-seeking behaviour</strong>, <strong>women's health</strong>, <strong>chronic disease awareness</strong>, <strong>social norms</strong>, and <strong>quantitative and qualitative methods</strong>. In Bangladesh, I study how fatalism, gender norms, family decision-making and access to care shape when — and whether — people seek help for illness.</p>
-    <div class="chips">
-      <span class="chip">Medical sociology</span>
-      <span class="chip">Health-seeking behaviour</span>
-      <span class="chip">Women's health</span>
-      <span class="chip">Chronic disease awareness</span>
-      <span class="chip">Social norms</span>
-      <span class="chip">Quantitative &amp; qualitative methods</span>
-    </div>
   </div>
 </section>
 
 <section id="research">
   <div class="wrap">
     <div class="label">Research</div>
-    <h2>Research areas</h2>
+    <p class="statement">Many chronic diseases in Bangladesh are preventable or treatable when caught early. My work asks why so many people — especially rural women — are diagnosed late, and what cultural beliefs and family structures have to do with it.</p>
+
+    <h2 style="margin-top:44px">Research areas</h2>
     <div class="areas">
       <div class="area"><div class="num">01</div><h3>Medical sociology</h3><p>Health and illness as social experiences, shaped by culture, class, gender and the institutions of care.</p></div>
       <div class="area"><div class="num">02</div><h3>Health-seeking behaviour</h3><p>How and when people decide to seek care — and why many turn first to traditional healers or delay formal treatment.</p></div>
@@ -219,7 +282,18 @@
         <div class="fact"><b>50</b><small>in-depth interviews</small></div>
         <div class="fact"><b>3</b><small>regions: Dhaka, Barisal, Sylhet</small></div>
       </div>
-      <p>Urban respondents showed greater knowledge of chronic disease and breast cancer, went for regular check-ups more often and relied more on formal healthcare. Rural respondents expressed more fatalistic attitudes, relied more on traditional healers, and knew less about breast cancer and breast self-examination.</p>
+      <p><strong>Key findings: a clear urban–rural divide</strong></p>
+      <div class="compare">
+        <div class="side urban"><h4>Urban respondents</h4><ul>
+          <li>Higher knowledge of chronic disease and breast cancer</li>
+          <li>More frequent routine check-ups</li>
+          <li>Greater reliance on formal healthcare</li></ul></div>
+        <div class="side rural"><h4>Rural respondents</h4><ul>
+          <li>More fatalistic views of illness</li>
+          <li>Greater reliance on traditional healers</li>
+          <li>Lower awareness of breast self-examination</li></ul></div>
+      </div>
+      <p class="implication"><strong>Implication:</strong> awareness campaigns work better when they fit local norms, delivered through community health workers, mobile clinics and mass media, and when they address gender inequality in access to care.</p>
       <details>
         <summary>Read the full abstract</summary>
         <p>Bangladesh is facing growing concerns about chronic diseases, including diabetes, hypertension, cardiovascular disease, and cancer, particularly breast cancer. Although many chronic diseases are preventable and some are treatable, cultural beliefs, socioeconomic disparities, and unequal access to healthcare contribute to low levels of awareness and delayed diagnosis, particularly in rural communities. This research project investigates how cultural mindsets influence awareness of chronic diseases and cancer in Bangladesh, with a particular focus on breast cancer as a major health concern among women.</p>
@@ -229,6 +303,21 @@
       <p class="keywords"><strong>Keywords:</strong> cultural beliefs, chronic diseases, breast cancer awareness, health-seeking behaviour, Bangladesh</p>
       <p class="keywords">Full paper available on request — <a href="#contact">get in touch</a>.</p>
     </article>
+
+    <h2 style="margin-top:52px">Proposed research directions</h2>
+    <p class="muted">Questions I intend to develop in graduate research.</p>
+    <ol class="questions">
+      <li>How do fatalistic and religious interpretations of illness delay breast cancer screening among rural women in Bangladesh?<small>Medical sociology · women's health · social norms</small></li>
+      <li>How does household decision-making, by husbands, elders and in-laws, shape when women seek care for chronic conditions?<small>Health-seeking behaviour · gender and family</small></li>
+      <li>Can community-based interventions that work with local beliefs, rather than against them, improve early diagnosis?<small>Chronic disease awareness · mixed-methods evaluation</small></li>
+    </ol>
+
+    <h2 style="margin-top:52px">Methods toolkit</h2>
+    <div class="toolkit">
+      <div class="tool"><h3>Quantitative</h3><p>Survey design, sampling across regions, descriptive and comparative analysis.</p><span class="tag">SPSS</span><span class="tag">Excel</span></div>
+      <div class="tool"><h3>Qualitative</h3><p>In-depth interviews, thematic coding and interpretation of health beliefs.</p><span class="tag">NVivo</span><span class="tag">Interviews</span></div>
+      <div class="tool"><h3>Mixed methods</h3><p>Combining survey patterns with interview insight to explain why, not just what.</p><span class="tag">Research design</span></div>
+    </div>
 
   </div>
 </section>
@@ -297,9 +386,14 @@
 
 <section id="contact">
   <div class="wrap">
-    <div class="label">Contact</div>
-    <h2>Get in touch</h2>
-    <p>I welcome conversations with prospective supervisors, researchers and anyone working on health and society in South Asia.</p>
+    <div class="cta-band">
+      <div>
+        <h2>Open to graduate research opportunities</h2>
+        <p>I welcome enquiries from prospective supervisors and research groups working on health, gender and society. My CV and full paper are available on request.</p>
+      </div>
+      <a class="btn primary" href="mailto:anushreesarker3@gmail.com">Email me</a>
+    </div>
+    <h2 style="margin-top:40px">Get in touch</h2>
     <ul class="contact-list">
       <li><span>Email</span><a href="mailto:anushreesarker3@gmail.com">anushreesarker3@gmail.com</a></li>
       <li><span>University</span><a href="mailto:anushree-96-2016918876@snskrt.du.ac.bd">anushree-96-2016918876@snskrt.du.ac.bd</a></li>
@@ -400,6 +494,14 @@
       });
     }
     document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // Gentle fade-in as sections scroll into view
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('section .wrap > *').forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
+    }
   })();
 </script>
 </body>
