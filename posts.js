@@ -51,18 +51,19 @@ Second paragraph. Links like https://example.com work automatically.`
    ===================================================================== */
 
 const POSTS = [
- {
-   date: "2017-02-14",
-   title: "Arranged lunch for underpriviledged children at the University Of Dhaka",
-   tag: "Update",
-   photos: [
-      { src: "images/IMG_3949.JPG"}
-      { src: "images/IMG_3951.JPG"}
-      { src: "images/IMG_3952.jpg"}
-      { src: "images/IMG_3953.JPG", caption: "On Valentine's Day, with the assistance of my classmates, I arranged a lunch for underprivileged children at the University of Dhaka." }
+  {
+    date: "2017-02-14",
+    title: "Arranged lunch for underprivileged children at the University of Dhaka",
+    tag: "Update",
+    photos: [
+      { src: "images/IMG_3949.JPG" },
+      { src: "images/IMG_3951.JPG" },
+      { src: "images/IMG_3952.JPG" },
+      { src: "images/IMG_3953.JPG" }
     ],
-   },
-   
+    text: `On Valentine's Day, with the assistance of my classmates, I arranged a lunch for underprivileged children at the University of Dhaka.`
+  },
+
   {
     date: "2026-11-18",
     title: "Welcome to my website",
