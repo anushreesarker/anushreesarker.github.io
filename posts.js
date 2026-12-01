@@ -51,17 +51,16 @@ Second paragraph. Links like https://example.com work automatically.`
    ===================================================================== */
 
 const POSTS = [
-
  {
    date: "2017-02-14",
    title: "Arranged lunch for underpriviledged children at the University Of Dhaka",
    tag: "Update",
    photos: [
-       { src: "images/IMG_3949.JPG,IMG_3951.JPG,IMG_3952.JPG,IMG_3953.JPG, caption: "On Valentine's Day, with the assistance of my classmates, I arranged a lunch for underprivileged children at the University of Dhaka." }
+      { src: "images/IMG_3949.JPG"}
+      { src: "images/IMG_3951.JPG"}
+      { src: "images/IMG_3952.jpg"}
+      { src: "images/IMG_3953.JPG", caption: "On Valentine's Day, with the assistance of my classmates, I arranged a lunch for underprivileged children at the University of Dhaka." }
     ],
-   text: `First paragraph.
-
-Second paragraph. Links like https://example.com work automatically.`
    },
    
   {
