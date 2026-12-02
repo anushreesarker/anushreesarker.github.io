@@ -160,8 +160,9 @@
 
   /* Post photos */
   .post figure { margin: 16px 0; }
-  .post figure img, .gallery img { display: block; width: 100%; border-radius: 8px; background: var(--accent-soft); cursor: zoom-in; }
-  .post figure img { max-height: 520px; object-fit: cover; }
+  .post figure img, .gallery img { display: block; width: 100%; border-radius: 8px; cursor: zoom-in; }
+  .post figure img { width: auto; max-width: 100%; max-height: 560px; margin: 0 auto; }
+  .post figcaption { text-align: center; }
   .post figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; font-style: italic; }
   .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 16px 0; }
   .gallery.three { grid-template-columns: repeat(3, 1fr); }
